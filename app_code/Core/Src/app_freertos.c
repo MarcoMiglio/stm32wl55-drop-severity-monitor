@@ -553,7 +553,7 @@ void ProcessigIMU_Entry(void *argument)
       sd_data_p.buffer_ptr = imu_data_p.raw_buffer_ptr;
       sd_data_p.bytes_len_write = imu_data_p.raw_bytes;
 
-      osMessageQueuePut(sdWriteQueueHandle, &sd_data_p, 0U, osWaitForever);
+//      osMessageQueuePut(sdWriteQueueHandle, &sd_data_p, 0U, osWaitForever);
     }
 
     size_t minStack = uxTaskGetStackHighWaterMark(NULL);

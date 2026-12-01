@@ -1128,7 +1128,7 @@ static osStatus_t save_processingResults(){
 
   /* Get all results here */
   ML_window_results_t ml_res = {0};
-  ml_res.window_class = ml_get_results();
+  ml_res = ml_get_results();
   ml_res.timestamp_s  = log_timestamp - 5;
 
   if(ml_res.window_class == ML_CLASS_ERR)
@@ -1158,6 +1158,21 @@ static osStatus_t save_processingResults(){
   /* Associated class (1 byte) */
 	loc_idx = start_idx + RES_IMPACT_CLASS_POS;
 	current_write_buff[loc_idx] = (uint8_t)(ml_res.window_class);
+
+	/* Class probability (uint16_t) */
+	loc_idx = start_idx + RES_CLASS_PROBABILITY_POS;
+	current_write_buff[loc_idx++] = (uint8_t)(ml_res.class_prob_int >> 8);
+	current_write_buff[loc_idx]   = (uint8_t)(ml_res.class_prob_int);
+
+	/* Extended uncertainity HI-LIMIT (uint16_t) */
+	loc_idx = start_idx + RES_EXTENDED_UNCERTAINITY_HI_POS;
+	current_write_buff[loc_idx++] = (uint8_t)(ml_res.p_pc_HI_int >> 8);
+	current_write_buff[loc_idx]   = (uint8_t)(ml_res.p_pc_HI_int);
+
+	/* Extended uncertainity LO-LIMIT (uint16_t) */
+	loc_idx = start_idx + RES_EXTENDED_UNCERTAINITY_LO_POS;
+	current_write_buff[loc_idx++] = (uint8_t)(ml_res.p_pc_LO_int >> 8);
+	current_write_buff[loc_idx]   = (uint8_t)(ml_res.p_pc_LO_int);
 
   /* CRC */
   loc_idx = start_idx + RES_CRC_POS;

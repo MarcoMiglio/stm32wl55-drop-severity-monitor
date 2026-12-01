@@ -9,7 +9,12 @@
  * Conversion to g/dps and float sqrt occurs in metrics_finalize().
  * Features follow the Python extract_features/temporal_features definitions.
  */
+#include "ml_config.h"
+
+#if ML_MODEL_TYPE == ML_MODEL_MLP
+
 #include "compute_metrics.h"
+#include "tarlo_model_mlp.h"
 
 #include <math.h>
 #include <string.h>
@@ -354,3 +359,9 @@ bool ml_copy_features(float out_features[TARLO_N_FEATURES])
     memcpy(out_features, last_features, sizeof(last_features));
     return true;
 }
+
+
+
+
+
+#endif /* ML_MODEL_TYPE == ML_MODEL_MLP */

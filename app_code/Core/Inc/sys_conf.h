@@ -98,7 +98,7 @@ extern "C" {
 #define APP_LOG_ENABLED (DEBUGGER_ENABLED & !SER_CLI_ENABLED)		 	// APP LOG activated only if debugger is running
 
 /* If this flag is set, application will wait USR input before entering logging state */
-#define IMU_LOG_WAIT_FOR_SERIAL_TRIGGER 0U
+#define IMU_LOG_WAIT_FOR_SERIAL_TRIGGER 1U
 
 /* USER CODE END EV */
 

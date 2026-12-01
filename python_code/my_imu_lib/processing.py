@@ -96,6 +96,11 @@ def prep_imu_arrays(
 
     # (Zero-Order Hold) -> if one sensor is slower (lower samlping Fs) consider the previous sample
     df_merged.ffill(inplace=True)
+
+    # Riempi con 0 i NaN iniziali del giroscopio (prima del suo primo campione valido)
+    gy_cols = ["gx_dps", "gy_dps", "gz_dps"]
+    df_merged[gy_cols] = df_merged[gy_cols].fillna(0.0)
+
     df_merged.dropna(inplace=True)
     df_merged.reset_index(drop=True, inplace=True)
 

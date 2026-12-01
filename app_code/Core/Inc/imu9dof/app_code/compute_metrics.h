@@ -7,7 +7,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
-#include "tarlo_model.h"
+#include "ml_config.h"
 
 #define ML_N_PRE_SAMPLES       52U
 #define ML_N_POST_SAMPLES      416U
@@ -41,17 +41,24 @@ typedef enum {
 } ML_predicted_class;
 
 typedef struct {
-    ML_WindowState_t state;
-    uint32_t impact_ts_raw;
-    cm_xyz_raw_t pre_buffer[ML_N_PRE_SAMPLES];
-    uint16_t pre_head;     /* Next writing position; oldest item if full */
-    uint16_t pre_count;
-    uint16_t post_count;
-    ML_predicted_class ml_class;
+	ML_WindowState_t state;
+	uint32_t impact_ts_raw;
+	cm_xyz_raw_t pre_buffer[ML_N_PRE_SAMPLES];
+	uint16_t pre_head;     /* Next writing position; oldest item if full */
+	uint16_t pre_count;
+	uint16_t post_count;
+	ML_predicted_class ml_class;
+
+	uint16_t class_prob_int;
+	uint16_t p_pc_HI_int;
+	uint16_t p_pc_LO_int;
 } ML_Window_t;
 
 typedef struct {
     ML_predicted_class window_class;
+    uint16_t class_prob_int;
+    uint16_t p_pc_HI_int;
+		uint16_t p_pc_LO_int;
     uint32_t timestamp_s;
 } ML_window_results_t;
 
@@ -81,10 +88,10 @@ void ml_window_process(cm_xyz_raw_t xl, cm_xyz_raw_t gy);
 bool ml_is_new_event(void);
 
 /* Valid prediction only while the window is DONE; otherwise ML_CLASS_ERR. */
-ML_predicted_class ml_get_results(void);
+ML_window_results_t ml_get_results(void);
 
 /* Optional inspection/testing: copy the 16 raw (unstandardized) features
  * after classification; last snapshot survives ml_window_reset(). */
-bool ml_copy_features(float out_features[TARLO_N_FEATURES]);
+bool ml_copy_features(float out_features[ML_N_FEATURES]);
 
 #endif /* INC_IMU9DOF_APP_CODE_COMPUTE_METRICS_H_ */
